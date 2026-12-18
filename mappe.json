@@ -1,0 +1,7 @@
+{
+  "_nota": "Elenco delle mappe Google My Maps da cui il sito prende i dati. Per aggiungere una città basta aggiungere una riga con il nome e l'id della mappa (la parte dopo mid= nel link).",
+  "mappe": [
+    { "citta": "Pescara", "mid": "1J-xM-FTCfNzfWCg6P0LhGMlbmQ2u93c" },
+    { "citta": "Montesilvano", "mid": "1E69mc-sh51Ywt_Y-E6gieNa29TA7xS0" }
+  ]
+}

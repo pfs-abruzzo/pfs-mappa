@@ -1,0 +1,9 @@
+{
+  "name": "PFS Pescara e Montesilvano",
+  "short_name": "PFS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbfbf2",
+  "theme_color": "#13242e",
+  "icons": [{ "src": "icona.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
