@@ -116,7 +116,9 @@ const fmtDist=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(1).replace('.',',')+
 /* mappa */
 const map=L.map('map',{zoomControl:true,preferCanvas:false}).setView([42.475,14.19],13);
 let tileFail=0;
-const strade=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'});
+const strade=location.protocol==='file:'
+ ?L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Mappa © Esri'})
+ :L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
 const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Immagini © Esri'});
 strade.addTo(map);
 L.control.layers({'Strade':strade,'Satellite':sat},null,{collapsed:false,position:'bottomright'}).addTo(map);

@@ -36,4 +36,4 @@ I file GeoJSON si aprono direttamente anche in **QGIS**: trascinali nella finest
 
 ## Crediti
 
-Sfondi: © OpenStreetMap, © CARTO, immagini satellitari © Esri. Libreria mappe: Leaflet.
+Sfondi: © OpenStreetMap, immagini satellitari © Esri. Libreria mappe: Leaflet.
