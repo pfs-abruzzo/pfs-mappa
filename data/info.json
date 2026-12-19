@@ -1,4 +1,15 @@
 {
- "aggiornato": "2026-12-18T09:00+00:00",
- "mappe": [{"citta":"Pescara","pfs":276,"aree":276},{"citta":"Montesilvano","pfs":124,"aree":124}]
+ "aggiornato": "2026-12-19T09:59+00:00",
+ "mappe": [
+  {
+   "citta": "Pescara",
+   "pfs": 276,
+   "aree": 275
+  },
+  {
+   "citta": "Montesilvano",
+   "pfs": 124,
+   "aree": 124
+  }
+ ]
 }
