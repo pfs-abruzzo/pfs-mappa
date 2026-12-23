@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PFS Pescara e Montesilvano</title>
-<meta name="description" content="Mappa di ricerca dei punti PFS della rete in fibra a Pescara e Montesilvano, pensata per i tecnici in campo. Si cerca un PFS per codice, si filtra per città e gruppo, e con un tocco si apre la navigazione o Street View in Google Maps. Mappa a pieno schermo con aree colorate per gruppo ed elenco a schede.">
+<title>Mappa PFS</title>
+<meta name="description" content="Mappa di ricerca dei punti PFS della rete in fibra, pensata per i tecnici in campo. Si cerca un PFS per codice, si filtra per città e gruppo, e con un tocco si apre la navigazione o Street View in Google Maps. Mappa a pieno schermo con aree colorate per gruppo ed elenco a schede.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icona.svg" type="image/svg+xml">
 <meta name="theme-color" content="#13242e">
@@ -51,7 +51,7 @@ select.chip{appearance:auto}
 <div class="app">
 <aside aria-label="Ricerca PFS">
 <div class="top">
-<h1>PFS Pescara e Montesilvano</h1>
+<h1>Mappa PFS</h1>
 <p class="sub">Cerca il codice del PFS, poi tocca <b>Naviga</b>.</p>
 <form class="search" id="f" role="search">
 <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Codice, es. 08e12 o PE_02/01w14" aria-label="Cerca per codice PFS">
@@ -59,8 +59,6 @@ select.chip{appearance:auto}
 </form>
 <div class="filters" role="group" aria-label="Filtra per città">
 <button class="chip" data-c="" aria-pressed="true" type="button">Tutte</button>
-<button class="chip" data-c="P" aria-pressed="false" type="button">Pescara · PE_01</button>
-<button class="chip" data-c="M" aria-pressed="false" type="button">Montesilvano · PE_02</button>
 <select class="chip" id="g" aria-label="Filtra per gruppo"><option value="">Tutti i gruppi</option></select>
 <button class="chip" id="me" type="button">Dove sono</button>
 </div>
@@ -101,10 +99,13 @@ const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 const fmtD=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'';
 const [GP,GA,INFO]=await Promise.all(['data/punti.geojson','data/aree.geojson','data/info.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)));
 if(!GP){document.getElementById('n').textContent='Dati non disponibili: riprova tra poco.';throw new Error('dati')}
-const cityCode=c=>c==='Pescara'?'P':c==='Montesilvano'?'M':c;
-const P=GP.features.map(f=>{const q=f.properties,code=q.codice,grp=((code.split('/')[1]||'').match(/^\d+/)||['—'])[0];return{code,city:cityCode(q.citta),cityN:q.citta,grp,lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],forn:q.fornitore||'',mod:q.modello||'',stato:q.stato||'',data:fmtD(q.data_passaggio),key:norm(code)}});
+const P=GP.features.map(f=>{const q=f.properties,code=q.codice,grp=((code.split('/')[1]||'').match(/^\d+/)||['—'])[0];return{code,city:q.citta,cityN:q.citta,grp,lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],forn:q.fornitore||'',mod:q.modello||'',stato:q.stato||'',data:fmtD(q.data_passaggio),key:norm(code)}});
 P.sort((a,b)=>a.code.localeCompare(b.code));
 const groups=[...new Set(P.map(p=>p.grp))].sort();
+const cities=[...new Set(P.map(p=>p.city))].sort((a,b)=>a.localeCompare(b,'it'));
+const pref=c=>{const x=P.find(p=>p.city===c);return x?x.code.split('/')[0]:''};
+$('g').insertAdjacentHTML('beforebegin',cities.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="false" type="button">${esc(c)} · ${esc(pref(c))}</button>`).join(''));
+document.querySelector('.sub').insertAdjacentHTML('afterbegin',`<b>${esc(cities.join(', '))}</b> · ${P.length} PFS. `);
 const col=g=>isNaN(+g)?'#888':PAL[(+g-1)%PAL.length];
 const areas={};(GA?GA.features:[]).forEach(f=>{areas[f.properties.codice]={v:String(f.properties.stato_area||'').startsWith('90'),pts:f.geometry.coordinates[0].map(([x,y])=>[y,x])}});
 if(INFO&&INFO.aggiornato){const d=new Date(INFO.aggiornato);document.querySelector('.sub').insertAdjacentHTML('beforeend',' <span>Dati aggiornati al '+esc(d.toLocaleDateString('it-IT'))+'.</span>')}
