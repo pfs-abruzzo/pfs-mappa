@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-23T08:09+00:00",
+ "aggiornato": "2026-12-23T17:10+00:00",
  "mappe": [
   {
    "citta": "Pescara",
@@ -20,6 +20,11 @@
    "citta": "Teramo",
    "pfs": 85,
    "aree": 85
+  },
+  {
+   "citta": "Francavilla",
+   "pfs": 77,
+   "aree": 77
   }
  ]
 }
