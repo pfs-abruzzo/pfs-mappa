@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T09:59+00:00",
+ "aggiornato": "2026-12-23T08:09+00:00",
  "mappe": [
   {
    "citta": "Pescara",
@@ -10,6 +10,16 @@
    "citta": "Montesilvano",
    "pfs": 124,
    "aree": 124
+  },
+  {
+   "citta": "Chieti",
+   "pfs": 117,
+   "aree": 117
+  },
+  {
+   "citta": "Teramo",
+   "pfs": 85,
+   "aree": 85
   }
  ]
 }
