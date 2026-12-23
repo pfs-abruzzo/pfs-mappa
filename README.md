@@ -1,6 +1,6 @@
 # Mappa PFS
 
-Città: Pescara, Montesilvano, Chieti e Teramo.
+Città: Pescara, Montesilvano, Chieti, Teramo e Francavilla.
 
 Mappa web per i tecnici in campo: trova un PFS per codice e raggiungilo con Google Maps.
 
