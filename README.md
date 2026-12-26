@@ -39,3 +39,8 @@ I file GeoJSON si aprono direttamente anche in **QGIS**: trascinali nella finest
 ## Crediti
 
 Sfondi: © OpenStreetMap, immagini satellitari © Esri. Libreria mappe: Leaflet.
+
+## Conferme appuntamenti (`conferme/`)
+
+Pagina separata dalla mappa: legge nel browser la schermata degli appuntamenti e prepara i messaggi WhatsApp.
+Le foto e i dati dei clienti non vengono inviati né salvati in questo repository. La lettura usa Tesseract.js (licenza Apache 2.0), in `conferme/ocr/`.
